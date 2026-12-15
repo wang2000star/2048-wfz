@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1A1A2E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>2048 - 离线游戏</title>
+<title>2048 · Offline game</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -315,18 +315,20 @@
     0%, 100% { opacity: 0.3; }
     50% { opacity: 1; }
   }
+#language {position:absolute;right:0;border:1px solid #ffffff44;padding:7px 9px;border-radius:10px;color:inherit;background:#ffffff12;cursor:pointer;font:600 13px system-ui}
+@media(max-width:360px){.wfz-home{font-size:0!important}.mode-btn{padding-inline:3px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar" style="position:relative"><h1>2048</h1><a class="wfz-home" href="https://wfz521.com/" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap;font:600 13px/1.5 system-ui,sans-serif;color:inherit;text-decoration:none;padding:5px 0;position:absolute;left:0;"><svg aria-hidden="true" width="21" height="21" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#124c47"/><circle cx="30.7" cy="12.5" r="4.1" fill="#ffc17a"/><path d="m6.5 17 8 15L22 16l7.5 16 7-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WFZ 主页</a></div>
+  <div class="topbar" style="position:relative"><h1>2048</h1><a class="wfz-home" href="https://wfz521.com/" style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle;white-space:nowrap;font:600 13px/1.5 system-ui,sans-serif;color:inherit;text-decoration:none;padding:5px 0;position:absolute;left:0;"><svg aria-hidden="true" width="21" height="21" style="flex:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#124c47"/><circle cx="30.7" cy="12.5" r="4.1" fill="#ffc17a"/><path d="m6.5 17 8 15L22 16l7.5 16 7-13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>WFZ Home</a><button type="button" id="language" lang="zh-CN">简体中文</button></div>
   <div class="scores">
     <div class="score-card">
-      <div class="label">分数</div>
+      <div class="label" data-zh="分数">Score</div>
       <div class="value" id="score">0</div>
     </div>
     <div class="score-card">
-      <div class="label">最高分</div>
+      <div class="label" data-zh="最高分">Best</div>
       <div class="value" id="best">0</div>
     </div>
   </div>
@@ -336,33 +338,33 @@
     </div>
   </div>
   <div class="status-row">
-    <span class="status" id="status">手动模式</span>
-    <button class="pause-btn" id="pauseBtn">⏸ 暂停</button>
+    <span class="status" id="status" data-zh="手动模式">Manual mode</span>
+    <button class="pause-btn" id="pauseBtn" data-zh="⏸ 暂停">⏸ Pause</button>
   </div>
   <div class="modes">
-    <button class="mode-btn active" data-mode="0">✋ 手动</button>
-    <button class="mode-btn" data-mode="1">🎲 随机</button>
-    <button class="mode-btn" data-mode="2">🧠 智能</button>
+    <button class="mode-btn active" data-mode="0" data-zh="✋ 手动">✋ Manual</button>
+    <button class="mode-btn" data-mode="1" data-zh="🎲 随机">🎲 Random</button>
+    <button class="mode-btn" data-mode="2" data-zh="🧠 智能">🧠 Smart</button>
   </div>
-  <button class="new-game" id="newGame">🔄 新游戏</button>
-  <button class="leaderboard-btn" id="leaderboardBtn">🏆 我的历史最佳</button>
+  <button class="new-game" id="newGame" data-zh="🔄 新游戏">🔄 New game</button>
+  <button class="leaderboard-btn" id="leaderboardBtn" data-zh="🏆 我的历史最佳">🏆 My best scores</button>
 </div>
 <div class="modal-overlay" id="modal">
   <div class="modal">
-    <h2 id="modalTitle">游戏结束</h2>
-    <p id="modalMsg">最终分数: 0</p>
+    <h2 id="modalTitle" data-zh="游戏结束">Game over</h2>
+    <p id="modalMsg" data-zh="最终分数: 0">Final score: 0</p>
     <div class="modal-btns">
-      <button class="modal-btn secondary" id="modalClose">关闭</button>
-      <button class="modal-btn primary" id="modalRestart">再来一局</button>
+      <button class="modal-btn secondary" id="modalClose" data-zh="关闭">Close</button>
+      <button class="modal-btn primary" id="modalRestart" data-zh="再来一局">Play again</button>
     </div>
   </div>
 </div>
 <div class="modal-overlay" id="leaderboardModal">
   <div class="modal leaderboard-modal">
-    <h2>🏆 我的历史最佳</h2>
+    <h2 data-zh="🏆 我的历史最佳">🏆 My best scores</h2>
     <div class="leaderboard-list" id="leaderboardList"></div>
     <div class="modal-btns">
-      <button class="modal-btn primary" id="leaderboardCloseBtn" style="flex:1;">关闭</button>
+      <button class="modal-btn primary" id="leaderboardCloseBtn" style="flex:1;" data-zh="关闭">Close</button>
     </div>
   </div>
 </div>
@@ -536,17 +538,17 @@ function canMove() {
 function checkGameState() {
   if (hasWon && !wonNotified) {
     wonNotified = true;
-    showModal('达成 2048！', `当前分数: ${score}`, '继续', '再来一局',
+    showModal(t('You reached 2048!', '达成 2048！'), t('Score: ', '当前分数: ') + score, t('Continue', '继续'), t('Play again', '再来一局'),
       () => hideModal(),
       () => resetGame());
   }
   if (!canMove()) {
     gameOver = true;
     stopAutoPlay();
-    setStatus('游戏结束', 'rgba(255,255,255,0.7)');
+    setStatus(t('Game over', '游戏结束'), 'rgba(255,255,255,0.7)');
     updatePauseButton();
     addToLeaderboard(score);
-    showModal('游戏结束', `最终分数: ${score}`, '关闭', '再来一局',
+    showModal(t('Game over', '游戏结束'), t('Final score: ', '最终分数: ') + score, t('Close', '关闭'), t('Play again', '再来一局'),
       () => hideModal(),
       () => resetGame());
   }
@@ -778,13 +780,13 @@ function startAutoPlay(mode) {
   isPaused = false;
   updatePauseButton();
   if (mode === 0) {
-    setStatus('手动模式', 'rgba(255,255,255,0.7)');
+    setStatus(t('Manual mode', '手动模式'), 'rgba(255,255,255,0.7)');
     return;
   }
   if (mode === 1) {
-    setStatus('随机对弈中...', '#03DAC5');
+    setStatus(t('Random play…', '随机对弈中...'), '#03DAC5');
   } else if (mode === 2) {
-    setStatus('智能对弈中...', '#03DAC5');
+    setStatus(t('Smart play…', '智能对弈中...'), '#03DAC5');
   }
   autoTimer = setInterval(() => {
     if (gameOver) { stopAutoPlay(); return; }
@@ -811,7 +813,7 @@ function updatePauseButton() {
     return;
   }
   btn.classList.add('show');
-  btn.textContent = isPaused ? '▶ 继续' : '⏸ 暂停';
+  btn.textContent = isPaused ? t('▶ Resume', '▶ 继续') : t('⏸ Pause', '⏸ 暂停');
 }
 
 function togglePause() {
@@ -823,8 +825,8 @@ function togglePause() {
     // pause
     stopAutoPlay();
     isPaused = true;
-    const label = autoMode === 1 ? '随机' : '智能';
-    setStatus(label + '对弈 已暂停', 'rgba(255,255,255,0.5)');
+    const label = autoMode === 1 ? t('Random', '随机') : t('Smart', '智能');
+    setStatus(label + t(' · paused', '对弈 已暂停'), 'rgba(255,255,255,0.5)');
     updatePauseButton();
   }
 }
@@ -897,7 +899,7 @@ function showModal(title, msg, b1, b2, onB1, onB2) {
 function hideModal() { document.getElementById('modal').classList.remove('show'); }
 
 // ====== Leaderboard (local) ======
-const MODE_LABELS = ['✋ 手动', '🎲 随机', '🧠 智能'];
+const modeLabelFor = mode => document.querySelectorAll('.mode-btn')[mode]?.textContent;
 function getLeaderboard() {
   try { return JSON.parse(localStorage.getItem('2048_leaderboard') || '[]'); }
   catch (e) { return []; }
@@ -921,11 +923,11 @@ function renderLeaderboard() {
   const lb = getLeaderboard();
   const c = document.getElementById('leaderboardList');
   if (lb.length === 0) {
-    c.innerHTML = '<div class="lb-empty">还没有记录，玩一局吧！</div>';
+    c.innerHTML = '<div class="lb-empty">' + t('Play a game to record your first score!', '还没有记录，玩一局吧！') + '</div>';
     return;
   }
   c.innerHTML = lb.map((e, i) => {
-    const modeLabel = MODE_LABELS[e.mode] || '✋ 手动';
+    const modeLabel = modeLabelFor(e.mode) || modeLabelFor(0);
     return `
     <div class="lb-entry rank-${i+1}">
       <div class="lb-rank">#${i+1}</div>
@@ -958,6 +960,36 @@ document.getElementById('newGame').addEventListener('click', resetGame);
 document.getElementById('pauseBtn').addEventListener('click', togglePause);
 document.getElementById('leaderboardBtn').addEventListener('click', openLeaderboard);
 document.getElementById('leaderboardCloseBtn').addEventListener('click', closeLeaderboard);
+
+// Update the interface without resetting the current grid, timer or scores.
+let chinese = new URLSearchParams(location.search).get('lang') === 'zh';
+function t(en, zh) { return chinese ? zh : en; }
+function localize() {
+  document.documentElement.lang = t('en','zh-CN');
+  document.title = t('2048 · Offline game', '2048 · 离线游戏');
+  const toggle = document.getElementById('language');
+  toggle.lang = t('zh-CN','en');
+  toggle.textContent = t('简体中文','English');
+  const home = document.querySelector('.wfz-home');
+  home.lastChild.textContent = t('WFZ Home','WFZ 主页');
+  home.href = t('https://wfz521.com/','https://wfz521.com/zh-CN/');
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    el.dataset.en ??= el.textContent;
+    el.textContent = t(el.dataset.en, el.dataset.zh);
+  });
+  const label = autoMode === 1 ? t('Random', '随机') : t('Smart', '智能');
+  document.getElementById('status').textContent = gameOver ? t('Game over','游戏结束') :
+    !autoMode ? t('Manual mode','手动模式') : label + (isPaused ? t(' · paused','对弈 已暂停') : t(' play…','对弈中...'));
+  updatePauseButton();
+}
+document.getElementById('language').addEventListener('click', () => {
+  chinese = !chinese;
+  localize();
+  const url = new URL(location.href);
+  if (chinese) url.searchParams.set('lang', 'zh'); else url.searchParams.delete('lang');
+  history.replaceState(null, '', url);
+});
+localize();
 
 // ====== Init ======
 let resizeT;
